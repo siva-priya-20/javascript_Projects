@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Simple Calculator</title>
+
+    <style>
+      h2 {
+        text-align: left;
+      }
+
+      body {
+        background-color: lightcyan;
+      }
+
+      input {
+        text-align: center;
+        font-size: 20px;
+        margin-bottom: 50px;
+        font-weight: bold;
+        padding: 10px;
+      }
+
+      div button {
+        border: none;
+        font-size: 30px;
+        background-color: cyan;
+        padding: 10px 10px;
+        border-radius: 50%;
+        text-align: center;
+      }
+
+      div {
+        display: flex;
+        gap: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <h2>Simple Calculator</h2>
+
+    <input placeholder="First number" class="js-num1">
+    <input placeholder="Second number" class="js-num2">
+
+    <div>
+      <button onclick="calculator('+')">+</button>
+      <button onclick="calculator('-')">-</button>
+      <button onclick="calculator('*')">*</button>
+      <button onclick="calculator('/')">/</button>
+      <button onclick="calculator('clear')">C</button>
+      <button onclick="calculator('=')">=</button>
+    </div>
+
+    <h3 class="result"></h3>
+
+    <script>
+
+      const inp1 = document.querySelector('.js-num1');
+      const inp2 = document.querySelector('.js-num2');
+
+      let result = "";
+      let operator = "";
+
+      let res = document.querySelector('.result');
+
+      function calculator(value) {
+
+        if (value === 'clear') {
+          inp1.value = "";
+          inp2.value = "";
+          result = "";
+          operator = "";
+          res.textContent = "";
+        }
+
+        else if (value === '=') {
+          res.textContent = `Result is ${result}`;
+        }
+
+        else {
+          operator = value;
+
+          if (inp1.value === "" || inp2.value === "") {
+            res.textContent = "Please enter both numbers";
+            return;
+          }
+
+          if (operator === '+') {
+            result = Number(inp1.value) + Number(inp2.value);
+          }
+          else if (operator === '-') {
+            result = Number(inp1.value) - Number(inp2.value);
+          }
+          else if (operator === '*') {
+            result = Number(inp1.value) * Number(inp2.value);
+          }
+          else if (operator === '/') {
+
+            if (Number(inp2.value) === 0) {
+              result = "Cannot divide by zero";
+            }
+            else {
+              result = Number(inp1.value) / Number(inp2.value);
+            }
+          }
+
+          res.textContent = "";
+        }
+
+      }
+
+    </script>
+
+  </body>
+
+</html>
