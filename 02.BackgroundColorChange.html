@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Background color change</title>
+    <style>
+      .heading {
+        color: darkblue;
+        text-align: center;
+        font-size: 30px;
+      }
+
+      #b1 {
+        background-color: navy;
+        color: white;
+        padding: 10px;
+        border: solid black 2px;
+        border-radius: 3px;
+        margin-right: 10px;
+        margin-left: 120px;
+
+      }
+
+      .ip {
+        background-color: lightseagreen;
+        padding: 10px;
+        border: solid black 2px;
+        margin-right: 10px;
+        color: black;
+        border-radius: 3px;
+      }
+
+      #reset {
+        background-color: pink;
+        color: black;
+        padding: 10px;
+        border: solid black 2px;
+        border-radius: 3px;
+      }
+
+      .info {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 50px;
+      }
+    </style>
+  </head>
+
+  <body class="background">
+    <h3 class="heading"><b>JavaScript background Color Changer</b></h3>
+    <p class="info">Write a color code or name into the input field and press button to see what happens</p>
+    <button id="b1" onclick=" changeColor()">Change the Background color</button><input class="ip js-input"
+      placeholder="color code or name"><button id="reset">Reset</button>
+    <script>
+      let body = document.querySelector('.background');
+     
+      function changeColor() {
+        let input = document.querySelector('.js-input').value;
+        body.style.backgroundColor = input;
+      }
+
+    </script>
+  </body>
+
+</html>
