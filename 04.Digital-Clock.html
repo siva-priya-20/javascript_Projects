@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Digital Clock</title>
+    <style>
+      body {
+        background: conic-gradient(from 0deg at 50% 50%,
+            #ff7e5f,
+            #feb47b,
+            #86a8e7,
+            #ff7e5f);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+        display: grid;
+        row-gap: 10px;
+        place-items: center;
+
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      div {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      div button {
+        background-color: black;
+        padding: 10px;
+        color:white;
+        border:none;
+        border-radius:2px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Digital Clock</h1>
+    <h2 class="clock">00:00:00</h2>
+    <div>
+      <button class="js-start">start</button>
+      <button class="js-stop">Stop</button>
+    </div>
+
+    <script>
+
+      document.querySelector('.js-start').addEventListener('click', () => {
+        start();
+      })
+
+      document.querySelector('.js-stop').addEventListener('click', () => {
+        stop();
+      })
+      let id;
+      function start() {
+        id = setInterval(function UpdateTime() {
+          let date = new Date();
+          let hours = date.getHours();
+          let min = date.getMinutes();
+          let sec = date.getSeconds();
+          hours = String(hours).padStart(2, '0');
+          min = String(min).padStart(2, '0');
+          sec = String(sec).padStart(2, '0');
+          let time = document.querySelector('.clock').innerHTML =
+            hours + ':' + min + ':' + sec;
+        }, 1000);
+      }
+      function stop() {
+        clearInterval(id);
+      }
+
+    </script>
+  </body>
+
+
+</html>
