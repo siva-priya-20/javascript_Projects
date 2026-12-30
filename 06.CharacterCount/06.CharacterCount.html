@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>character counter</title>
+    <style>
+      h1 {
+        text-align: center;
+        font-weight: bold;
+        color: color-mix(in srgb, purple 60%, yellow 30%);
+      }
+
+      P {
+        text-align: center;
+        color: color-mix(in srgb, black 40%, pink 60%)
+      }
+
+      .number {
+        color: blue;
+        font-size: 40px
+      }
+
+      h2 {
+        font-size: 30px;
+        text-align: center;
+
+      }
+
+      textarea {
+        font-size: 20px;
+        height: 500px;
+        width: 500px;
+        background-color: antiquewhite;
+        color: black;
+      }
+
+      div {
+        display: flex;
+        align-content: center;
+        justify-content: center;
+        column-gap: 10px;
+      }
+
+      div label {
+        font-family: 'Lucida Sans';
+        font-weight: bold;
+      }
+
+      .word-count {
+        color: blue;
+        font-size: 40px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Character Count</h1>
+    <p>A single tool to quickly and easily check exactly how many characters you're using.</p>
+    <h2>Characters:<span class="number">0</span></h2>
+    <h2>Words: <span class="word-count">0</span></h2>
+    <h2>Remaining: <span class="remaining-count">100</span></h2>
+    <div><label>Textbox:</label><br>
+      <textarea class="text-input" placeholder="Enter your text here...........">
+
+    </textarea>
+    </div>
+    <script src="CharacterCount.js"></script>
+
+  </body>
+
+</html>
