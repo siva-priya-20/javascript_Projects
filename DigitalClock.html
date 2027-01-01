@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Digital Clock</title>
+    <style>
+      body {
+        font-family: cursive;
+        background-color: lightblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .clock-container {
+        background-color: white;
+        padding: 25px;
+        width: 350px;
+        text-align: center;
+        border-radius: 12px;
+        border: solid black 1px;
+        box-shadow: 0 4px 10px gray;
+      }
+
+      h1 {
+        color: darkgoldenrod;
+      }
+
+      #time {
+        font-size: 45px;
+        color: rgba(0, 0, 0, 0.422);
+      }
+
+      #period {
+        font-size: 20px;
+        font-weight: bold;
+        color: darkgoldenrod
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="clock-container">
+      <h1>Digital Clock</h1>
+      <h2 id="time">00:00:00</h2>
+      <p id="period">AM</p>
+    </div>
+    <script src="DigitalClock.js"></script>
+  </body>
+
+</html>
